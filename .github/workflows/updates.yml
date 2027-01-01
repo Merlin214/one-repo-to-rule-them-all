@@ -2,7 +2,7 @@ name: Update list
 on:
   push:
     branches: [main]
-    paths: ["**.xpi", "tools/make_updates.py", ".github/workflows/updates.yml"]
+    paths: ["**.xpi", "**.zip", "tools/*.py", ".github/workflows/updates.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,15 +10,33 @@ concurrency: updates
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
-      - name: Rebuild updates.json
+      - name: Get the repository
         env:
           TOKEN: ${{ github.token }}
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+
+      - name: Sign new zips with Mozilla
+        working-directory: repo
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: python3 tools/sign.py
+
+      # The next two also run when a zip failed, so the ones that worked are still published.
+      - name: Rebuild updates.json
+        if: ${{ !cancelled() }}
+        working-directory: repo
+        run: python3 tools/make_updates.py
+
+      - name: Save the result
+        if: ${{ !cancelled() }}
+        working-directory: repo
         run: |
-          git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
-          cd repo
-          python3 tools/make_updates.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || { git commit --quiet -m "Update the add-on list"; git push --quiet; }
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Update the add-on list"
+          git push --quiet || { git pull --quiet --rebase && git push --quiet; }
