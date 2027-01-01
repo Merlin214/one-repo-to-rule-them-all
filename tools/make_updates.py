@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import urllib.parse
 import zipfile
 from pathlib import Path
@@ -18,9 +19,23 @@ def version_key(version):
     )
 
 
+def stop(message):
+    # The ::error:: form shows the message at the top of the run on GitHub.
+    print(f"::error::{message}")
+    sys.exit(1)
+
+
 def read_manifest(package):
-    with zipfile.ZipFile(package) as archive:
-        manifest = json.loads(archive.read("manifest.json"))
+    try:
+        with zipfile.ZipFile(package) as archive:
+            names = {name.lower() for name in archive.namelist()}
+            manifest = json.loads(archive.read("manifest.json"))
+    except (zipfile.BadZipFile, KeyError, ValueError):
+        stop(f"{package} isn't a working extension file. Delete it and upload it again.")
+
+    # Mozilla adds these files when it signs an add-on.
+    if not names & {"meta-inf/mozilla.rsa", "meta-inf/cose.sig"}:
+        stop(f"{package} isn't signed. Delete it, then upload the .xpi you downloaded from Mozilla.")
 
     gecko = manifest.get("browser_specific_settings", {}).get("gecko", {})
     return (
