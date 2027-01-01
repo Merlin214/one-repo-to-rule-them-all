@@ -31,6 +31,16 @@
     "tabrelay@lasoleil.moe": {
       "updates": [
         {
+          "version": "1.8.0",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.8.0.xpi",
+          "update_hash": "sha256:b39ce28605fbcfe816a1ad3d9e7c57ba9f6ffe8ca650a14ca2f7d2f4a76eebdc",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        },
+        {
           "version": "1.7.0",
           "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.7.0.xpi",
           "update_hash": "sha256:43ca53f120379649d503162bdc107fd1785cfec8c9a4d095c72d2d056c628120",
