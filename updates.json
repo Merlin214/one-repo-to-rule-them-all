@@ -49,16 +49,6 @@
               "strict_min_version": "140.0"
             }
           }
-        },
-        {
-          "version": "1.6.0",
-          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/a38cb39a0ed4412b8d8f-1.6.0.xpi",
-          "update_hash": "sha256:3340bd9933b7ee2c46cd067e88499b7eaa2db418b96ee681177d9725fe2ece86",
-          "applications": {
-            "gecko": {
-              "strict_min_version": "140.0"
-            }
-          }
         }
       ]
     },
