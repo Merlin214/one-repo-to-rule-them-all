@@ -1,1 +1,46 @@
-{ "addons": {} }
+{
+  "addons": {
+    "blocklist-helper@lasoleil.moe": {
+      "updates": [
+        {
+          "version": "1.0.1",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/4ec38f86b63b49c2bb8a-1.0.1.xpi",
+          "update_hash": "sha256:e08068829a0d5e2f9ce9926705c508e09915d91f3448c2382d448c65c6de972d",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
+        }
+      ]
+    },
+    "tabrelay@lasoleil.moe": {
+      "updates": [
+        {
+          "version": "1.6.0",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/a38cb39a0ed4412b8d8f-1.6.0.xpi",
+          "update_hash": "sha256:3340bd9933b7ee2c46cd067e88499b7eaa2db418b96ee681177d9725fe2ece86",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
+    },
+    "tunnel-light@lasoleil.moe": {
+      "updates": [
+        {
+          "version": "1.0.1",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/e171ab86a1b3449cbd05-1.0.1.xpi",
+          "update_hash": "sha256:2cc8f3ab0588b56a9d0ecd3b1e3e105d94e39bea7716607c2cfd7051f05425df",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
