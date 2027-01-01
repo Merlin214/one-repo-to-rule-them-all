@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Writes updates.json from the signed add-ons in this folder, and deletes all but the newest versions of each."""
 
 import hashlib
 import json
@@ -8,6 +9,9 @@ import sys
 import urllib.parse
 import zipfile
 from pathlib import Path
+
+# The newest, and the one before it: to go back to by hand, and for browsers that read the list just before it changed.
+KEEP = 2
 
 
 def version_key(version):
@@ -53,31 +57,45 @@ def sha256(package):
     return digest.hexdigest()
 
 
+def make_entry(package, version, strict_min_version, repository, branch):
+    entry = {
+        "version": version,
+        "update_link": (
+            "https://raw.githubusercontent.com/"
+            f"{repository}/{urllib.parse.quote(branch, safe='')}/"
+            f"{urllib.parse.quote(package.name)}"
+        ),
+        "update_hash": f"sha256:{sha256(package)}",
+    }
+    if strict_min_version:
+        entry["applications"] = {
+            "gecko": {"strict_min_version": strict_min_version}
+        }
+    return entry
+
+
 def main():
     repository = os.environ.get("GITHUB_REPOSITORY") or "Merlin214/one-repo-to-rule-them-all"
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
 
-    addons = {}
+    packages = {}
     for package in sorted(Path(".").glob("*.xpi")):
         addon_id, version, strict_min_version = read_manifest(package)
         if not addon_id:
             raise RuntimeError(f"{package}: manifest is missing browser_specific_settings.gecko.id")
 
-        entry = {
-            "version": version,
-            "update_link": (
-                "https://raw.githubusercontent.com/"
-                f"{repository}/{urllib.parse.quote(branch, safe='')}/"
-                f"{urllib.parse.quote(package.name)}"
-            ),
-            "update_hash": f"sha256:{sha256(package)}",
-        }
-        if strict_min_version:
-            entry["applications"] = {
-                "gecko": {"strict_min_version": strict_min_version}
-            }
+        packages.setdefault(addon_id, []).append((version_key(version), package, version, strict_min_version))
 
-        addons.setdefault(addon_id, {"updates": []})["updates"].append(entry)
+    # Only now that every file turned out to be readable is anything deleted.
+    addons = {}
+    for addon_id, found in packages.items():
+        newest = sorted({key for key, *_ in found}, reverse=True)[:KEEP]
+        for key, package, version, strict_min_version in found:
+            if key not in newest:
+                package.unlink()
+                print(f"Removed {package} ({addon_id} {version}).")
+                continue
+            addons.setdefault(addon_id, {"updates": []})["updates"].append(make_entry(package, version, strict_min_version, repository, branch))
 
     for addon in addons.values():
         addon["updates"].sort(
