@@ -1,0 +1,24 @@
+name: Update list
+on:
+  push:
+    branches: [main]
+    paths: ["**.xpi", "tools/make_updates.py", ".github/workflows/updates.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: updates
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild updates.json
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          python3 tools/make_updates.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit --quiet -m "Update the add-on list"; git push --quiet; }
