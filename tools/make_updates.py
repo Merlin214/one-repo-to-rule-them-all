@@ -15,9 +15,10 @@ KEEP = 2
 
 
 def version_key(version):
+    # Tag each part so a number is never compared with text: Firefox allows versions like 1.8.0b1.
     parts = re.split(r"([0-9]+)", version)
     return tuple(
-        int(part) if part.isdigit() else part.lower()
+        (0, int(part)) if part.isdigit() else (1, part.lower())
         for part in parts
         if part
     )
