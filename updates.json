@@ -3,6 +3,16 @@
     "blocklist-helper@lasoleil.moe": {
       "updates": [
         {
+          "version": "1.0.2",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/blocklist-helper-1.0.2.xpi",
+          "update_hash": "sha256:3b1ba1e80b5896244ead571ff8a6cdff5fde4cb302a4383ebbe8acd7a25178c5",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
+        },
+        {
           "version": "1.0.1",
           "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/4ec38f86b63b49c2bb8a-1.0.1.xpi",
           "update_hash": "sha256:e08068829a0d5e2f9ce9926705c508e09915d91f3448c2382d448c65c6de972d",
@@ -31,9 +41,9 @@
     "tabrelay@lasoleil.moe": {
       "updates": [
         {
-          "version": "1.8.0",
-          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.8.0.xpi",
-          "update_hash": "sha256:b39ce28605fbcfe816a1ad3d9e7c57ba9f6ffe8ca650a14ca2f7d2f4a76eebdc",
+          "version": "1.8.1",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.8.1.xpi",
+          "update_hash": "sha256:32a45fc849738b7ffb5b1ce3c748b71abf92efaf63cd8f4e100b8c80663b77f2",
           "applications": {
             "gecko": {
               "strict_min_version": "140.0"
@@ -41,9 +51,9 @@
           }
         },
         {
-          "version": "1.7.0",
-          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.7.0.xpi",
-          "update_hash": "sha256:43ca53f120379649d503162bdc107fd1785cfec8c9a4d095c72d2d056c628120",
+          "version": "1.8.0",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tabrelay-1.8.0.xpi",
+          "update_hash": "sha256:b39ce28605fbcfe816a1ad3d9e7c57ba9f6ffe8ca650a14ca2f7d2f4a76eebdc",
           "applications": {
             "gecko": {
               "strict_min_version": "140.0"
@@ -54,6 +64,16 @@
     },
     "tunnel-light@lasoleil.moe": {
       "updates": [
+        {
+          "version": "1.0.2",
+          "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/tunnel-light-1.0.2.xpi",
+          "update_hash": "sha256:690b07e4e6de9f1e0d9bfaff6436ad6918076ef4e9554cafa994669b2b963b6b",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
+        },
         {
           "version": "1.0.1",
           "update_link": "https://raw.githubusercontent.com/Merlin214/one-repo-to-rule-them-all/main/e171ab86a1b3449cbd05-1.0.1.xpi",
